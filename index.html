@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Advanced User Agent Generator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #1a1a2e;
+    color: white;
+    padding: 20px;
+  }
+  .container {
+    max-width: 600px;
+    margin: auto;
+    background: #16213e;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  select, textarea, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+  }
+  textarea {
+    background: #0f3460;
+    color: white;
+    resize: none;
+  }
+  button {
+    cursor: pointer;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Advance User Agent Generator</h2>
+  <label for="device">Device</label>
+  <select id="device">
+    <option value="iPhone">iPhone</option>
+    <option value="Android">Android</option>
+    <option value="Windows">Windows PC</option>
+    <option value="Mac">Mac</option>
+  </select>
+
+  <label for="browser">Browser</label>
+  <select id="browser">
+    <option value="Safari">Safari</option>
+    <option value="Chrome">Chrome</option>
+    <option value="Firefox">Firefox</option>
+    <option value="Edge">Edge</option>
+  </select>
+
+  <textarea id="userAgent" rows="5" readonly></textarea>
+
+  <button id="generateBtn">⚡ Generate New</button>
+  <button id="copyBtn">📋 Copy</button>
+</div>
+
+<script>
+  function randomVersion(max, decimals = 1) {
+    return (Math.random() * max).toFixed(decimals);
+  }
+
+  const templates = {
+    iPhone: {
+      Safari: () => `Mozilla/5.0 (iPhone; CPU iPhone OS ${Math.floor(randomVersion(18,0))}_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${randomVersion(16)} Mobile/BBV88L Safari/605.1.15`,
+      Chrome: () => `Mozilla/5.0 (iPhone; CPU iPhone OS ${Math.floor(randomVersion(18,0))}_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/${randomVersion(120)} Mobile/BBV88L Safari/605.1.15`,
+      Firefox: () => `Mozilla/5.0 (iPhone; CPU iPhone OS ${Math.floor(randomVersion(18,0))}_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/${randomVersion(40)} Mobile/BBV88L Safari/605.1.15`,
+      Edge: () => `Mozilla/5.0 (iPhone; CPU iPhone OS ${Math.floor(randomVersion(18,0))}_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) EdgiOS/${randomVersion(48)} Mobile/BBV88L Safari/605.1.15`
+    },
+    Android: {
+      Chrome: () => `Mozilla/5.0 (Linux; Android ${Math.floor(randomVersion(14,0)+7)}; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Mobile Safari/537.36`,
+      Firefox: () => `Mozilla/5.0 (Android ${Math.floor(randomVersion(14,0)+7)}; Mobile; rv:${randomVersion(110)}) Gecko/${Math.floor(randomVersion(20100101,0))} Firefox/${randomVersion(110)}`,
+      Edge: () => `Mozilla/5.0 (Linux; Android ${Math.floor(randomVersion(14,0)+7)}; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Mobile Safari/537.36 EdgA/${randomVersion(48)}`
+    },
+    Windows: {
+      Chrome: () => `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Safari/537.36`,
+      Firefox: () => `Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:${randomVersion(110)}) Gecko/20100101 Firefox/${randomVersion(110)}`,
+      Edge: () => `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Safari/537.36 Edg/${randomVersion(120)}`
+    },
+    Mac: {
+      Safari: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 13_4_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/${randomVersion(16)} Safari/605.1.15`,
+      Chrome: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 13_4_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Safari/537.36`,
+      Firefox: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 13.4; rv:${randomVersion(110)}) Gecko/20100101 Firefox/${randomVersion(110)}`,
+      Edge: () => `Mozilla/5.0 (Macintosh; Intel Mac OS X 13_4_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${randomVersion(120)} Safari/537.36 Edg/${randomVersion(120)}`
+    }
+  };
+
+  const deviceSelect = document.getElementById('device');
+  const browserSelect = document.getElementById('browser');
+  const userAgentText = document.getElementById('userAgent');
+  const generateBtn = document.getElementById('generateBtn');
+  const copyBtn = document.getElementById('copyBtn');
+
+  function generateUserAgent() {
+    const device = deviceSelect.value;
+    const browser = browserSelect.value;
+    const uaTemplate = templates[device] && templates[device][browser];
+
+    if (uaTemplate) {
+      userAgentText.value = uaTemplate();
+    } else {
+      userAgentText.value = "User agent not found for this combination.";
+    }
+  }
+
+  generateBtn.addEventListener('click', generateUserAgent);
+
+  copyBtn.addEventListener('click', () => {
+    userAgentText.select();
+    document.execCommand('copy');
+    alert('User agent copied to clipboard!');
+  });
+
+  window.onload = generateUserAgent;
+</script>
+</body>
+</html>
